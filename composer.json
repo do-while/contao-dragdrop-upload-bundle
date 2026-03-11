@@ -1,0 +1,38 @@
+{
+    "name": "do-while/contao-dragdrop-upload-bundle",
+    "description": "Drag & Drop File Upload Widget für Contao 5",
+    "keywords":["contao", "formfield", "upload", "drag&drop"],
+    "type": "contao-bundle",
+    "homepage":"https://www.softleister.de",
+    "license":"LGPL-3.0-or-later",
+    "authors":[{
+        "name": "Softleister - Hagen Klemp",
+        "homepage": "https://www.softleister.de",
+        "role":"Project leader"
+    }],
+    "support":{
+        "issues":"https://github.com/do-while/contao-dragdrop-upload-bundle/issues",
+        "source":"https://github.com/do-while/contao-dragdrop-upload-bundle"
+    },
+    "require": {
+        "php": "^8.3",
+        "contao/core-bundle": "^5.7"
+    },
+    "autoload": {
+        "psr-4": {
+            "Softleister\\DragDropUploadBundle\\": "src/"
+        },
+        "classmap": [
+            "contao/"
+        ],
+        "exclude-from-classmap": [
+            "contao/config/",
+            "contao/dca/",
+            "contao/languages/",
+            "contao/templates/"
+        ]
+    },
+    "extra": {
+        "contao-manager-plugin": "Softleister\\DragDropUploadBundle\\ContaoManager\\Plugin"
+    }
+}

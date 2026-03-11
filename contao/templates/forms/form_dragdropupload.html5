@@ -1,0 +1,63 @@
+<?php
+    $GLOBALS['TL_CSS'][]        = 'bundles/dragdropupload/css/dragdropupload.min.css|static';
+    $GLOBALS['TL_JAVASCRIPT'][] = 'bundles/dragdropupload/js/dragdropupload.min.js|static';
+?>
+<?php $this->extend('form_row'); ?>
+
+<?php $this->block('label'); ?>
+  <?php if ($this->label): ?>
+    <label for="ctrl_<?= $this->id ?>"<?php if ($this->class): ?> class="<?= $this->class ?>"<?php endif; ?>>
+      <?php if ($this->mandatory): ?>
+        <span class="invisible"><?= $this->mandatoryField ?> </span><?= $this->label ?><span class="mandatory">*</span>
+      <?php else: ?>
+        <?= $this->label ?>
+      <?php endif; ?>
+    </label>
+  <?php endif; ?>
+<?php $this->endblock(); ?>
+
+<?php $this->block('field'); ?>
+  <?php if ($this->hasErrors()): ?>
+    <p class="error"><?= $this->getErrorAsString() ?></p>
+  <?php endif; ?>
+
+  <div class="dragdrop-zone"
+       id="ctrl_<?= $this->id ?>"
+       role="button"
+       tabindex="0"
+       data-config="<?= $this->widgetConfig ?>"
+       aria-label="<?= $this->hintLabel ?>">
+
+    <div class="dragdrop-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+        <polyline points="16 12 12 8 8 12"/>
+        <line x1="12" y1="8" x2="12" y2="20"/>
+      </svg>
+    </div>
+
+    <p class="dragdrop-hint"><?= $this->hintLabel ?></p>
+
+    <?php if ($this->infoLabel): ?>
+      <p class="dragdrop-info"><?= $this->infoLabel ?></p>
+    <?php endif; ?>
+
+    <input type="file"
+           name="<?= $this->name ?>_files[]"
+           id="ctrl_<?= $this->id ?>_input"
+           class="dragdrop-input"
+           <?php if ($this->multipleFiles): ?>multiple<?php endif; ?>
+           <?php if ($this->accept): ?>accept="<?= $this->accept ?>"<?php endif; ?>
+           tabindex="-1">
+
+  </div>
+
+  <ul class="dragdrop-filelist"
+      id="ctrl_<?= $this->id ?>_list"
+      aria-live="polite"
+      aria-label="Hochgeladene Dateien"></ul>
+
+  <?php if ($this->help): ?>
+    <p class="help" id="help_ctrl_<?= $this->id ?>"><?= $this->help ?></p>
+  <?php endif; ?>
+<?php $this->endblock(); ?>

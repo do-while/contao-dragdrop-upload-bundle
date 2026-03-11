@@ -1,0 +1,12 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            $projectDir: '%kernel.project_dir%'
+
+    Softleister\DragDropUploadBundle\EventListener\DragDropUploadListener:
+        tags:
+            - { name: kernel.event_listener, event: kernel.request, priority: 64 }
+
+    Softleister\DragDropUploadBundle\Cron\DragDropCleanupCron: ~
