@@ -54,7 +54,7 @@ class DragDropUploadListener
         $objFile = $objRequest->files->get( 'file' );
 
         if( null === $objFile ) {
-            throw new ResponseException( new JsonResponse( ['error' => 'Keine Datei empfangen.'], 400 ) );
+            throw new ResponseException( new JsonResponse( ['error' => $GLOBALS['TL_LANG']['ERR']['dragdrop_nofile'] ?? 'No file received.'], 400 ) );
         }
 
         // Widget-Instanz für Validierung und Temp-Upload aufbauen.

@@ -93,7 +93,7 @@ class FormDragDropUpload extends FormUpload
         if( $file->getSize( ) > $this->intMaxSize ) {                                       // 1. Dateigröße prüfen
             return [
                 'error' => sprintf(
-                    $GLOBALS['TL_LANG']['MSC']['dragdrop_maxsize'] ?? 'Die Datei "%s" überschreitet die maximale Größe von %s.',
+                    $GLOBALS['TL_LANG']['MSC']['dragdrop_maxsize'] ?? 'The file "%s" exceeds the maximum size of %s.',
                     $file->getClientOriginalName( ),
                     $this->formatBytes( $this->intMaxSize )
                 ),
@@ -106,7 +106,7 @@ class FormDragDropUpload extends FormUpload
         if( !empty( $arrAllowedExt ) && !\in_array( $strExtension, $arrAllowedExt, true ) ) {
             return [
                 'error' => sprintf(
-                    $GLOBALS['TL_LANG']['MSC']['dragdrop_type'] ?? 'Der Dateityp ".%s" ist nicht erlaubt.',
+                    $GLOBALS['TL_LANG']['MSC']['dragdrop_type'] ?? 'The file type ".%s" is not allowed.',
                     $strExtension
                 ),
             ];
@@ -116,7 +116,7 @@ class FormDragDropUpload extends FormUpload
         $strTempDir    = $strProjectDir . '/var/dragdrop_temp';
 
         if( !is_dir( $strTempDir ) && !mkdir( $strTempDir, 0777, true ) && !is_dir( $strTempDir ) ) {
-            return ['error' => 'Temp-Verzeichnis konnte nicht erstellt werden.'];
+            return ['error' => $GLOBALS['TL_LANG']['ERR']['dragdrop_tempdir'] ?? 'The temp directory could not be created.'];
         }
 
         $strSafeName  = $this->sanitizeFileName( $file->getClientOriginalName( ) );         // 4. Dateinamen sanitieren; eindeutiger Präfix verhindert Kollisionen im Temp-Ordner
@@ -126,7 +126,7 @@ class FormDragDropUpload extends FormUpload
             $file->move( $strTempDir, $strTempName );
         }
         catch( \Exception $e ) {
-            return ['error' => 'Upload fehlgeschlagen: ' . $e->getMessage( )];
+            return ['error' => sprintf( $GLOBALS['TL_LANG']['ERR']['dragdrop_upload'] ?? 'Upload failed: %s', $e->getMessage( ) )];
         }
 
         $strRelTemp = 'var/dragdrop_temp/' . $strTempName;                                  // 6. Temp-Pfad + Originalname in Session merken (bis zum Submit)
@@ -163,7 +163,7 @@ class FormDragDropUpload extends FormUpload
         }
 
         if( $this->intMaxFiles > 0 && \count( $arrEntries ) > $this->intMaxFiles ) {            // Maximale Dateianzahl
-            $this->addError( sprintf( $GLOBALS['TL_LANG']['ERR']['ddMaxFiles'] ?? 'Es dürfen maximal %d Datei(en) hochgeladen werden.', $this->intMaxFiles ) );
+            $this->addError( sprintf( $GLOBALS['TL_LANG']['ERR']['ddMaxFiles'] ?? 'A maximum of %d file(s) may be uploaded.', $this->intMaxFiles ) );
             return;
         }
 
@@ -176,7 +176,7 @@ class FormDragDropUpload extends FormUpload
             $strFinalAbsDir = $strProjectDir . '/' . $strFinalRelDir;
 
             if( !is_dir( $strFinalAbsDir ) && !mkdir( $strFinalAbsDir, 0777, true ) && !is_dir( $strFinalAbsDir ) ) {
-                $this->addError( 'Zielverzeichnis konnte nicht erstellt werden.' );
+                $this->addError( $GLOBALS['TL_LANG']['ERR']['dragdrop_targetdir'] ?? 'The target directory could not be created.' );
                 return;
             }
         }
@@ -277,7 +277,7 @@ class FormDragDropUpload extends FormUpload
         }
         $arrInfoParts[] = 'max. ' . $this->formatBytes( $this->intMaxSize );
         if( $this->intMaxFiles > 0 ) {
-            $arrInfoParts[] = 'max. ' . $this->intMaxFiles . ' ' . ( $this->intMaxFiles === 1 ? 'Datei' : 'Dateien' );
+            $arrInfoParts[] = 'max. ' . $this->intMaxFiles . ' ' . ( $this->intMaxFiles === 1 ? ( $GLOBALS['TL_LANG']['MSC']['dragdrop_file'] ?? 'file' ) : ( $GLOBALS['TL_LANG']['MSC']['dragdrop_files'] ?? 'files' ) );
         }
 
         $arrConfig = [
@@ -290,13 +290,13 @@ class FormDragDropUpload extends FormUpload
             'csrfToken'  => $strCsrfToken,
             'uploadUrl'  => $objRequest?->getRequestUri( ) ?? '',
             'labels'     => [
-                'drop'      => $GLOBALS['TL_LANG']['MSC']['dragdrop_drop']      ?? 'Dateien hier ablegen oder klicken',
-                'uploading' => $GLOBALS['TL_LANG']['MSC']['dragdrop_uploading'] ?? 'Wird hochgeladen …',
-                'remove'    => $GLOBALS['TL_LANG']['MSC']['dragdrop_remove']    ?? 'Entfernen',
-                'error'     => $GLOBALS['TL_LANG']['MSC']['dragdrop_error']     ?? 'Fehler',
-                'maxFiles'  => $GLOBALS['TL_LANG']['MSC']['dragdrop_maxfiles']  ?? 'Maximale Dateianzahl erreicht.',
-                'maxSize'   => $GLOBALS['TL_LANG']['MSC']['dragdrop_maxsize']   ?? 'Datei zu groß.',
-                'wrongType' => $GLOBALS['TL_LANG']['MSC']['dragdrop_type']      ?? 'Dateityp nicht erlaubt.',
+                'drop'      => $GLOBALS['TL_LANG']['MSC']['dragdrop_drop']      ?? 'Drop files here or click to select',
+                'uploading' => $GLOBALS['TL_LANG']['MSC']['dragdrop_uploading'] ?? 'Uploading …',
+                'remove'    => $GLOBALS['TL_LANG']['MSC']['dragdrop_remove']    ?? 'Remove',
+                'error'     => $GLOBALS['TL_LANG']['MSC']['dragdrop_error']     ?? 'Upload error',
+                'maxFiles'  => sprintf( $GLOBALS['TL_LANG']['MSC']['dragdrop_maxfiles'] ?? 'Maximum number of files (%d) reached.', $this->intMaxFiles ),
+                'maxSize'   => $GLOBALS['TL_LANG']['MSC']['dragdrop_maxsize']   ?? 'File too large.',
+                'wrongType' => $GLOBALS['TL_LANG']['MSC']['dragdrop_type']      ?? 'File type not allowed.',
             ],
         ];
 

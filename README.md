@@ -19,8 +19,8 @@ composer require do-while/contao-dragdrop-upload-bundle
 
 ## Version
 
-* Version 1.0<br>Freigabedatum: 2026-03-11<br>Erstrelease - Version für Contao 5.7
+* Version 1.0<br>Freigabedatum: 2026-03-12<br>Erstrelease - Version für Contao 5.7
 
 
 ___
-Softleister - 2026-03-11
+Softleister - 2026-03-12
