@@ -1,7 +1,7 @@
 {
     "name": "do-while/contao-dragdrop-upload-bundle",
     "description": "Drag & Drop File Upload Widget für Contao 5",
-    "keywords":["contao", "formfield", "upload", "drag&drop"],
+    "keywords":["contao", "formfield", "upload", "drag and drop"],
     "type": "contao-bundle",
     "homepage":"https://www.softleister.de",
     "license":"LGPL-3.0-or-later",
