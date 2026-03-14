@@ -223,6 +223,7 @@ class FormDragDropUpload extends FormUpload
                     'name'     => $strTargetName,
                     'type'     => mime_content_type( $strFinalAbs ) ?: 'application/octet-stream',
                     'tmp_name' => $strFinalAbs,    // absoluter Pfad der gespeicherten Datei
+                    'error'    => false,           // UPLOAD_ERR_OK – immer false, da nur erfolgreich verschobene Dateien hier landen
                     'size'     => (int) filesize( $strFinalAbs ),
                     'uploaded' => true,
                 ];
@@ -236,6 +237,7 @@ class FormDragDropUpload extends FormUpload
                     'name'     => $strName,
                     'type'     => mime_content_type( $strTempAbs ) ?: 'application/octet-stream',
                     'tmp_name' => $strTempAbs,     // absoluter Pfad im Temp-Ordner
+                    'error'    => false,           // UPLOAD_ERR_OK – immer false, da nur erfolgreich hochgeladene Dateien hier landen
                     'size'     => (int) filesize( $strTempAbs ),
                     'uploaded' => false,
                 ];
