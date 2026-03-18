@@ -404,22 +404,29 @@ class FormDragDropUpload extends FormUpload
     //-------------------------------------------------------------------
     private function sanitizeFileName( string $strName ): string
     {
-        $strName = mb_strtolower( $strName, 'UTF-8' );
-
-        // Häufige Umlaute und Sonderzeichen
+        // Umlaute und Sonderzeichen ersetzen – Groß-/Kleinschreibung wird bewusst erhalten
         $arrReplace = [
-            'ä' => 'ae', 'ö' => 'oe', 'ü' => 'ue', 'ß' => 'ss',
+            'ä' => 'ae', 'Ä' => 'Ae',
+            'ö' => 'oe', 'Ö' => 'Oe',
+            'ü' => 'ue', 'Ü' => 'Ue',
+            'ß' => 'ss',
             'à' => 'a',  'á' => 'a',  'â' => 'a',  'ã' => 'a',
+            'À' => 'A',  'Á' => 'A',  'Â' => 'A',  'Ã' => 'A',
             'è' => 'e',  'é' => 'e',  'ê' => 'e',
+            'È' => 'E',  'É' => 'E',  'Ê' => 'E',
             'ì' => 'i',  'í' => 'i',  'î' => 'i',
+            'Ì' => 'I',  'Í' => 'I',  'Î' => 'I',
             'ò' => 'o',  'ó' => 'o',  'ô' => 'o',  'õ' => 'o',
+            'Ò' => 'O',  'Ó' => 'O',  'Ô' => 'O',  'Õ' => 'O',
             'ù' => 'u',  'ú' => 'u',  'û' => 'u',
-            'ñ' => 'n',  'ç' => 'c',
+            'Ù' => 'U',  'Ú' => 'U',  'Û' => 'U',
+            'ñ' => 'n',  'Ñ' => 'N',
+            'ç' => 'c',  'Ç' => 'C',
         ];
         $strName = strtr( $strName, $arrReplace );
 
-        // Nur sichere Zeichen behalten
-        $strName = preg_replace( '/[^a-z0-9._-]/', '-', $strName );
+        // Nur sichere Zeichen behalten – Groß- UND Kleinbuchstaben erlaubt
+        $strName = preg_replace( '/[^a-zA-Z0-9._-]/', '-', $strName );
         $strName = preg_replace( '/-{2,}/', '-', $strName );
 
         return trim( $strName, '-' );
